@@ -153,10 +153,10 @@ with Browser('fourier/index.html', size=(1300, 900)) as b:
     check(s['state'] == 'running' and s['f'] == 220 and s['len'] == s['N'] + 1 and s['err'] < 1e-6 and s['norm'] and abs(s['gain'] - s['want']) < 1e-4 and s['button'] == 'Stop sound' and s['pressed'] == 'true',
           f"Play sound: the oscillator plays the first {s['N']} harmonics (as typed, to {s['err']:.1e}) at {s['f']} Hz with gain {s['gain']:.4f} = 0.25 x volume / r.m.s.")
     gain0, amps0 = s['gain'], b.eval('[...Array(49).keys()].map((n) => Math.hypot(__app.state.a[n], __app.state.b[n]))')
-    b.click('#scramble'); b.sleep(0.5)
-    g1, amps1, shape = b.eval('__app.audio().gain.gain.value'), b.eval('[...Array(49).keys()].map((n) => Math.hypot(__app.state.a[n], __app.state.b[n]))'), b.eval('Math.max(...__app.waveform())')
-    check(abs(g1 - gain0) < 1e-6 and max(abs(x - y) for x, y in zip(amps0, amps1)) < 1e-12 and abs(shape - 1.13) > 0.02,
-          f'Scramble phases keeps every amplitude and the gain ({g1:.4f}); the wave changes shape (peak {shape:.3f} instead of 1.131)')
+    b.eval('window.__was = Array.from(__app.waveform()); 0'); b.click('#scramble'); b.sleep(0.5)
+    g1, amps1, shape = b.eval('__app.audio().gain.gain.value'), b.eval('[...Array(49).keys()].map((n) => Math.hypot(__app.state.a[n], __app.state.b[n]))'), b.eval('(() => { const y = __app.waveform(), r = (f) => Math.sqrt(__was.reduce((a, v, i) => a + f(v, y[i]) ** 2, 0) / __was.length); return r((v, u) => v - u) / r((v) => v); })()')
+    check(abs(g1 - gain0) < 1e-6 and max(abs(x - y) for x, y in zip(amps0, amps1)) < 1e-12 and shape > 0.2,
+          f'Scramble phases keeps every amplitude and the gain ({g1:.4f}); the wave changes shape (it differs by {shape:.2f} of its size)')
     b.eval(f"{SET}('f₁', 330)"); b.sleep(0.4)
     check(abs(b.eval('__app.audio().osc.frequency.value') - 330) < 0.01 and b.eval('__pw.length') >= 2, 'moving f1 retunes the oscillator (330 Hz)')
     b.eval(f"{SET}('terms', 7)"); b.sleep(0.3)

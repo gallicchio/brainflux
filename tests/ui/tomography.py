@@ -60,8 +60,11 @@ CONTRAST = r"""((sel, bgSel, pseudo) => { const lum = (c) => { const m = c.match
 # Finish the scan, wait for any rescan in the workers (up to a minute: the machine may be busy),
 # and for two frames to be drawn.
 SETTLE = """(async () => { __app.finishScan();
-  for (let i = 0; i < 12000 && !__app.idle; i++) await new Promise(r => setTimeout(r, 5));
-  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); __app.draw(); return __app.idle; })()"""
+  // (Settled: still idle after two frames.  A frame may be what starts a put-off rescan.)
+  for (const t0 = performance.now(); performance.now() - t0 < 60000;) {
+    while (!__app.idle && performance.now() - t0 < 60000) await new Promise(r => setTimeout(r, 5));
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); __app.draw(); if (__app.idle) return true;
+  } return false; })()"""
 FRAMES = "new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))"
 def settle(b):
     check(b.eval(SETTLE), 'the scan settles')

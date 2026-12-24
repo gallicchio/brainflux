@@ -1,5 +1,5 @@
 import { test, assert } from './harness.js';
-import { fixedNum, FIGURE_SPACE, numSlot, setSlots, setGroups } from '../lib/ui.js';
+import { fixedNum, FIGURE_SPACE, numSlot, setSlots, setGroups, readHash, writeHash } from '../lib/ui.js';
 import { fillSlots, slotsWidth, Frame } from '../lib/plot.js';
 
 const eq = (got, want) => assert(got === want, `expected ${JSON.stringify(want)}, got ${JSON.stringify(got)}`);
@@ -205,4 +205,14 @@ test('keptPicture: the kept part drawn once while its key stays, again when the 
   cv.style.width = '200px';
   const b = keptPicture(cv, 'two', draw); eq(draws, 3); eq(b.data.half, 100);
   cv.remove();
+});
+
+test('the address: written and read back, but never over a new address the page has not been told of yet', async () => {
+  const was = location.href;
+  try {
+    writeHash({ a: 1, b: 'x^2', none: '' }); assert(location.hash === '#a=1&b=x%5E2' && readHash().b === 'x^2');
+    const told = new Promise((r) => addEventListener('hashchange', r, { once: true }));
+    location.hash = '#step=7'; writeHash({ a: 2 }); assert(location.hash === '#step=7', `a write that was due anyway replaced it: ${location.hash}`);
+    await told; writeHash({ a: 3 }); assert(location.hash === '#a=3', 'once the page knows, it writes again');
+  } finally { history.replaceState(null, '', was); }
 });
