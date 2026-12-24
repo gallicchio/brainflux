@@ -36,6 +36,7 @@ DEMOS = {
     'maxwell2d': ('#setup=ftir', 12),
     'radiation': ('#setup=fastdipole', 3),
     'schrodinger2d': ('#setup=crystal', 1, '__app.runUntil(0.55 * __app.tEnd)'),
+    'polezero': ('#setup=start', 1, "__app.hold(true); __app.pull('kick', 9.75, 14); __app.drop(); __app.draw()"),
     'action': ('#setup=pendulum', 2, '__app.bend(1)'),
     'quantumoptics': ('#setup=squeezevac', 1, '__app.hold(true); __app.step(1/30, 90)'),
 }

@@ -461,3 +461,33 @@ any coil can be switched off to see what the scan loses.
 - `scene.js` the scanner, `panels.js` what is measured and the timeline, `app.js` the page.
 
 Left for later: noise; true 3D encoding (explained in the help, not shown); a spin-echo version.
+
+## Status, 2026-12-24: Poles and zeros
+
+`polezero/` (beta), asked for by the professor: drag poles and zeros and see the frequency, impulse
+and step responses change; drag those responses and see the poles and zeros move; see why some
+systems are stable and others not, by a hundred nearly equal starts or a hundred noises; feedback.
+Three views of one page, 21 experiments:
+
+1. *Drag the poles*: the plane (behind it the motion a pole at each place makes, or the height of
+   |H|), size and phase, the answer to a kick with each pole's own share, the answer to a step or a
+   tone.  Every curve has dots to pull it by; faint ghosts show where everything came from.
+2. *Stable or not?*: 100 copies let go from almost the same place, or shaken each by its own noise;
+   the same copies as marbles in a bowl or on a hill; the cloud's width on a logarithmic scale, whose
+   slope is the rightmost pole.
+3. *Feedback*: the tracks the closed loop's poles take as K grows (root locus), to be dragged along;
+   once round the loop by frequency (Bode) and as a trip in the plane past −1 (Nyquist).
+
+- `system.js`: poles and zeros to answers by the matrix exponential (exact on the time grid, no
+  integration error), the shares by residues, clouds, closed loop, tracks, crossings, margins.
+- `pull.js`: pulling a curve is least squares (Levenberg-Marquardt) on the poles, zeros and gain:
+  the held point goes to the pointer, the rest of the curve and the poles stay as near as they can.
+  A pair is centre and squared half-distance, so two poles can meet on the axis and part.
+- `plane.js`, `plots.js` the pictures.  The cloud is rasterised by hand, column by column
+  (`heap`): 100 see-through curves took the canvas 500 ms with the CPU slowed 4 times.
+
+Caught on the way: poles that run *along* the axis (a broom held by gain alone) were marked as
+crossing it at every rounding error.
+
+Left for later: sampled systems and the z-plane; delays exactly (the shower uses a second-order
+Padé stand-in: K = 0.791 where the exact answer is π/4); PID as such; real circuits beside the plane.

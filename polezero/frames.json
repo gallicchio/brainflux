@@ -1,0 +1,17 @@
+{
+  "select": [".pictures"],
+  "wait": 0.4,
+  "js": "__app.hold(true); __app.draw()",
+  "setups": {
+    "start": {"js": "__app.hold(true); __app.draw()"},
+    "pull": {"js": "__app.hold(true); __app.pull('size', 2.9, 42); 0"},
+    "cloud": {"js": "__app.hold(true); __app.at(9)"},
+    "line": {"js": "__app.hold(true); __app.at(9.6)"},
+    "hill": {"js": "__app.hold(true); __app.at(6)"},
+    "pushed": {"js": "__app.hold(true); __app.at(8.1)"},
+    "noise": {"js": "__app.hold(true); __app.at(19)"},
+    "drift": {"js": "__app.hold(true); __app.at(19)"},
+    "broom": {"js": "__app.hold(true); __app.at(7)"},
+    "broomzero": {"js": "__app.hold(true); __app.at(2.1)"}
+  }
+}

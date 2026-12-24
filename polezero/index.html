@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poles and zeros: filters, stability and feedback · BrainFlux</title>
+<meta name="description" content="Drag the poles and zeros of a system and watch its frequency response, impulse response and step response follow; pull the responses and watch the poles and zeros follow; see why some systems are stable and others are not with a hundred copies at once; close a feedback loop and watch its poles move.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../lib/style.css">
+<link rel="stylesheet" href="polezero.css">
+</head>
+<body>
+<header class="bar">
+  <a class="home" href="../">Brain<span>Flux</span></a>
+  <h1>Poles and zeros</h1>
+  <span class="spacer"></span>
+  <button type="button" id="help-button" aria-expanded="false" aria-controls="help">Experiments &amp; help</button>
+</header>
+
+<main class="pz" id="main" data-view="1">
+  <section class="stage">
+    <nav class="rail" id="rail" aria-label="The three views"></nav>
+    <div class="pictures">
+      <div class="plot-wrap plane-wrap"><canvas id="plane" tabindex="0" role="img" aria-label="The plane of complex rates s: poles as crosses, zeros as rings. Motions on the left half die out, motions on the right half grow. Drag a cross or a ring to move it; or press Enter to choose one and the arrow keys to move it."></canvas></div>
+      <div class="answers a1">
+        <div class="plot-wrap"><canvas id="size" role="img" aria-label="How large each frequency comes out, and how late. Drag a dot on the curve to pull it; click elsewhere to choose a frequency."></canvas></div>
+        <div class="plot-wrap"><canvas id="kick" role="img" aria-label="The answer to a kick (the impulse response) against time. Drag a dot on the curve to pull it."></canvas></div>
+        <div class="plot-wrap"><canvas id="second" role="img" aria-label="The answer to a step, or to a tone, against time. Drag a dot on the step's curve to pull it."></canvas></div>
+      </div>
+      <div class="answers a2">
+        <div class="plot-wrap"><canvas id="cloud" role="img" aria-label="Many copies of the system against time, each a see-through line"></canvas></div>
+        <div class="pair">
+          <div class="plot-wrap"><canvas id="bowl" role="img" aria-label="The same copies at this moment, as marbles in a bowl or on a hill"></canvas></div>
+          <div class="plot-wrap"><canvas id="spread" role="img" aria-label="How wide the cloud of copies is against time, on a scale of powers of ten"></canvas></div>
+        </div>
+      </div>
+      <div class="answers a3">
+        <div class="plot-wrap"><canvas id="loop" role="img" aria-label="What comes out of the closed loop against time"></canvas></div>
+        <div class="pair">
+          <div class="plot-wrap"><canvas id="lsize" role="img" aria-label="Size and phase of one trip round the loop at each frequency"></canvas></div>
+          <div class="plot-wrap"><canvas id="trip" role="img" aria-label="One trip round the loop as a point in the complex plane for each frequency, and the point minus one"></canvas></div>
+        </div>
+      </div>
+    </div>
+    <div class="hint" id="hint"></div>
+    <div class="readout small" id="readout" aria-live="off"></div>
+  </section>
+
+  <aside class="controls" id="controls">
+    <div class="panel guide">
+      <h2 id="guide-title"></h2>
+      <div class="loop v3" id="diagram">
+        <svg viewBox="0 0 280 92" role="img" aria-label="The loop: what is asked for, less what comes out, times K, goes into the system; what comes out goes back to be compared">
+          <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill: var(--ink-2); stroke: none"/></marker></defs>
+          <text x="24" y="20" class="soft">asked for</text><path d="M4 34 H52" marker-end="url(#tip)"/>
+          <circle cx="63" cy="34" r="10"/><text x="63" y="38.5">−</text><path d="M73 34 H100" marker-end="url(#tip)"/>
+          <rect x="101" y="20" width="34" height="28" rx="4"/><text x="118" y="38.5">K</text><path d="M135 34 H158" marker-end="url(#tip)"/>
+          <rect x="159" y="20" width="62" height="28" rx="4"/><text x="190" y="38.5">system</text><path d="M221 34 H275" marker-end="url(#tip)"/><text x="252" y="20" class="soft">comes out</text>
+          <path class="back" d="M242 34 V76 H63 V46" marker-end="url(#tip)"/><text x="152" y="70" class="soft">and back, to be compared</text>
+        </svg>
+      </div>
+      <div class="stack" id="guide-text"></div>
+    </div>
+    <div class="panel">
+      <div class="pick"><label for="preset" class="muted small">Try</label><select id="preset"></select></div>
+      <div id="edit"></div>
+      <div id="picked"></div>
+      <div class="row" id="edit-row"></div>
+    </div>
+    <div class="panel">
+      <div id="c-play"></div>
+      <div class="v1" id="c1"></div>
+      <div class="v2" id="c2"></div>
+      <div class="v3" id="c3"></div>
+      <details class="more"><summary>Scales, gain</summary><div class="stack" id="c-more"></div></details>
+    </div>
+  </aside>
+</main>
+
+<aside class="drawer" id="help" aria-label="Experiments and help">
+  <header><h2>Experiments and help</h2></header>
+
+  <section class="start">
+    <h3>Start here</h3>
+    <p>A bell, a car on its springs, a radio’s filter, a thermostat: knock one and it answers in motions of its own.  Each <b>×</b> on the left is one of those motions.  Drag it and see what it is: <b>left</b>, it dies out sooner; <b>up</b>, it swings faster; <b>over the line to the right</b>, it grows.  The little graphs behind the plane show the motion that belongs to each place.</p>
+    <p>Each <b>○</b> is an input the system does not answer.  Put one on the violet line and that frequency no longer gets through.</p>
+    <p>The three graphs are three ways to ask the same system: feed it each frequency in turn, kick it once, push it and keep pushing.  Take any curve by a <b>dot and pull</b>, and the × and ○ move to follow.</p>
+    <p><b>1 · Drag the poles</b> is for getting to know them.  <b>2 · Stable or not?</b> lets go a hundred copies at once.  <b>3 · Feedback</b> closes a loop round the system, which moves its ×.</p>
+  </section>
+
+  <article class="exp" data-setup="start" data-frame="720x489">
+    <h3>1 · A bell</h3>
+    <p>One pair of ×.  Before you drag, guess: which way makes it ring longer?  Which way makes the note higher?  Then drag straight left, and straight up.</p>
+    <p>Watch the top graph as the × comes close to the violet line.  Why does the peak get tall and narrow just when the ringing gets long?</p>
+  </article>
+
+  <article class="exp" data-setup="one" data-frame="720x489">
+    <h3>2 · A leaky bucket</h3>
+    <p>One × on the level axis: no swinging, only leaking away.  An RC filter, a cooling cup, a bucket with a hole.  At −1 it is within 37% of the final level after 1 second.  Where must the × go to be twice as quick?  What happens to the frequencies it lets through?</p>
+    <p>Try to drag it off the axis.  Then add another real × and try again: two that meet can leave the axis, one up and one down.</p>
+  </article>
+
+  <article class="exp" data-setup="shares" data-frame="720x489">
+    <h3>3 · Two pairs, two motions</h3>
+    <p>The black curve after a kick is the two coloured ones added together, one for each pair.  Drag the slow pair right, onto the line, and wait: which motion is left at the end?  The rightmost × always has the last word.</p>
+  </article>
+
+  <article class="exp" data-setup="resonance" data-frame="720x489">
+    <h3>4 · Close to the line</h3>
+    <p>The × is 0.12 from the line, and the tone is fed in at the point nearest to it.  The lines show the distances.  The answer’s size is one over the distance to each ×: at the nearest point the short one makes it 12.5 times the input.</p>
+    <p>See how long the answer takes to build up, and how long the kick’s ringing takes to die.  Drag the violet dot away from the ×: what does the first part of the answer do then?</p>
+  </article>
+
+  <article class="exp" data-setup="notch" data-frame="720x489">
+    <h3>5 · The input it ignores</h3>
+    <p>A ○ on the line at ω = 3, and a tone of just that frequency.  Something comes out at first.  Then nothing.  What is that first part?  (Compare how it fades with the kick’s answer.)</p>
+    <p>Move the violet dot a little up or down.  Now bring the × closer to the ○: the notch gets sharper.  What gets worse?  This is how the hum of the mains is taken out of a recording.</p>
+  </article>
+
+  <article class="exp" data-setup="cancel" data-frame="720x489">
+    <h3>6 · A zero on a pole</h3>
+    <p>Drag the ○ onto the × at −0.25 ± 3i.  The ringing is gone from every graph: that motion’s share is nothing when they meet.  Is the bell itself any different?</p>
+    <p>Now miss by a little.  Then drag both to the right of the line, as close together as you can.  Would you trust that to keep a runaway quiet?</p>
+  </article>
+
+  <article class="exp" data-setup="wrongway" data-frame="720x489">
+    <h3>7 · Off the wrong way first</h3>
+    <p>A ○ on the right.  Push, and the answer first goes down, then up to where it should.  Backing up a car with a trailer does this; so does a plane that must dip its tail to climb.</p>
+    <p>Drag the ○ over to the left half.  Then bring it back and close to the middle: the dip gets deeper.  Such a system is stable, but hard to steer.  View 3 shows why.</p>
+  </article>
+
+  <article class="exp" data-setup="land" data-frame="720x489">
+    <h3>8 · The edge of a landscape</h3>
+    <p>Give every point of the plane a height: how large the answer is there.  Each × is a peak without end, each ○ a pit without bottom.  Cut the land along the violet line and the cut is the frequency response.</p>
+    <p>Drag a × towards the line and watch its mountain come up to the edge.  Drag the ○ back from the line: the pit fills in at the edge.</p>
+  </article>
+
+  <article class="exp" data-setup="pull" data-frame="720x489">
+    <h3>9 · Pull a curve</h3>
+    <p>Four × on a half circle: the flattest low-pass filter four × can make (Butterworth’s).  Take a dot on the top graph and pull it up near ω = 3.  Which × moves?  What does the step’s answer do in return for the sharper edge?</p>
+    <p>Now pull the step’s curve down where it overshoots.  Can you have a sharp edge and no overshoot?  Pull a late dot of the kick’s curve far up, and see where the × have to go for it.</p>
+  </article>
+
+  <article class="exp" data-setup="allpass" data-frame="720x489">
+    <h3>10 · Everything through, all of it late</h3>
+    <p>Each ○ is the mirror image of a ×.  From any point of the line the two are equally far, so every frequency comes out at full size.  Is nothing changed, then?  Look at the kick’s answer, and at the phase.</p>
+    <p>So the size alone does not tell which side a ○ is on.  A system with all its ○ on the left is the quickest there is with that size: it is called minimum phase.</p>
+  </article>
+
+  <article class="exp" data-setup="cloud" data-frame="720x489">
+    <h3>11 · A hundred at once</h3>
+    <p>All start near 1, none quite the same.  They end up together: the system forgets how it began.  Drag the × to the right, slowly.  At which place does the cloud stop closing?</p>
+    <p>The graph at the lower right shows how wide the cloud is.  Its slope is how far left or right the × is.  Which of its two coordinates makes no difference?</p>
+  </article>
+
+  <article class="exp" data-setup="line" data-frame="720x489">
+    <h3>12 · On the line</h3>
+    <p>Neither dying nor growing: a pendulum without friction.  The cloud keeps its width for ever.  Move the × a hair to either side and wait long enough.  Is there such a thing as almost stable?</p>
+  </article>
+
+  <article class="exp" data-setup="hill" data-frame="720x489">
+    <h3>13 · Balanced on a hill</h3>
+    <p>One × on the right is enough.  The marbles start within 0.02 of the top, some to the left and some to the right, and each goes its own way.  A pencil on its point.</p>
+    <p>Make the differences ten times smaller.  How much longer do they last?  (Not ten times: only 3.3 seconds.)  That is why no care in setting it up can save an unstable system.</p>
+  </article>
+
+  <article class="exp" data-setup="pushed" data-frame="720x489">
+    <h3>14 · Friction turned round</h3>
+    <p>A pair on the right.  There is a bowl, and it does bring them back, but each time harder.  Something pushes in step with the motion: a bow on a string, a microphone in front of its own loudspeaker, wind on a sign.</p>
+    <p>In the real thing the swing stops growing at some size.  What must be left out here, then?  (A straight-line law for the forces.)</p>
+  </article>
+
+  <article class="exp" data-setup="noise" data-frame="720x489">
+    <h3>15 · Shaken by noise</h3>
+    <p>Now all start alike, and each copy gets its own noise.  Every knock sets off the kick’s answer (lower left), and the cloud is all those answers piled up.  With the × on the left old knocks are forgotten as fast as new ones come, so the cloud stops widening.</p>
+    <p>Bring the × closer to the line.  The noise is the same.  Why do they swing so much more, and at nearly one frequency?</p>
+  </article>
+
+  <article class="exp" data-setup="drift" data-frame="720x489">
+    <h3>16 · A drunkard’s walk</h3>
+    <p>One × at zero: nothing is ever forgotten, so every knock counts for good.  The cloud widens as the square root of the time.  Move the × to −0.2 and see how much memory it takes away.</p>
+  </article>
+
+  <article class="exp" data-setup="servo" data-frame="720x489">
+    <h3>17 · Go where I say</h3>
+    <p>A motor that turns as long as it is pushed (× at 0) and takes a second to get going (× at −1).  Turn up K.  The two × meet, then part up and down: faster, then ringing.  Can this one ever be made unstable?</p>
+    <p>Drag a coloured × along its track instead: K follows.  Pull a dot of the answer: only K can move, so it cannot go everywhere.  Add a ○ at −2 and pull again.</p>
+  </article>
+
+  <article class="exp" data-setup="toomuch" data-frame="720x489">
+    <h3>18 · Too much gain</h3>
+    <p>One more delay in the loop, a × at −3.  Turn K up to 12.  At that K the tracks cross the line and the loop rings by itself at ω = 1.73.</p>
+    <p>The two graphs below say why.  At that frequency one trip round the loop comes back half a turn late, and the minus sign turns it another half: exactly in step.  If it also comes back as large as it left, the loop needs no input to keep going.  Show the 100 starts as K goes past 12.</p>
+  </article>
+
+  <article class="exp" data-setup="broom" data-frame="720x489">
+    <h3>19 · A broom on your hand</h3>
+    <p>Alone it falls (a × at +1.2).  Push against the lean, harder the further it leans.  Below K = 1.44 it still falls.  Above, the × sit on the line however large K is: the broom swings for ever.  Why does pushing harder not help?</p>
+  </article>
+
+  <article class="exp" data-setup="broomzero" data-frame="720x489">
+    <h3>20 · Look where it is going</h3>
+    <p>The same broom, but now the push also counts how fast it is leaning over.  That is a ○, here at −2.  Tracks end on ○, so it draws the × over to the left, and the hundred brooms stand.  What is the least K that holds them?</p>
+    <p>Drag the ○ to the right half.  Does anything hold the broom then?</p>
+  </article>
+
+  <article class="exp" data-setup="shower" data-frame="720x489">
+    <h3>21 · The slow shower</h3>
+    <p>You turn the tap at a rate K times how wrong the water feels, but the water takes 2 seconds to reach you.  With a small K you get there slowly.  With K above 0.79 you scald and freeze by turns, more and more.</p>
+    <p>A delay acts like ○ on the right half: tracks end on them, so enough gain always sends the × over the line.  Every loop has some delay, so every real loop has a K that is too much.</p>
+  </article>
+
+  <section class="theory">
+  <h3>How it works</h3>
+  <p><b>One input that keeps its shape.</b>  Let the system obey a linear equation with constant coefficients, such as $m\ddot y+b\dot y+cy=x(t)$.  Feed it $e^{st}$, with $s=\sigma+i\omega$ any complex rate, and out comes the same thing times a number, $H(s)\,e^{st}$.  For the example $H(s)=1/(ms^2+bs+c)$.  For any such system it is one polynomial over another, so it is told by where they are zero and one factor in front:</p>
+  $$H(s)=k\,\frac{(s-z_1)(s-z_2)\cdots}{(s-p_1)(s-p_2)\cdots}$$
+  <p>At a <b>zero</b> $z$, the input $e^{zt}$ gives nothing.  At a <b>pole</b> $p$, $H$ has no limit: $e^{pt}$ comes out with nothing going in.  It is a motion the system makes by itself.  Real coefficients mean that complex poles and zeros come in mirror pairs, $\sigma\pm i\omega$.</p>
+  <p><b>Frequency response.</b>  A steady tone is $e^{i\omega t}$, so its answer is $H$ on the imaginary axis.  Each factor $|i\omega-p|$ is a distance on the plane:</p>
+  $$|H(i\omega)|=|k|\,\frac{\text{product of the distances to the zeros}}{\text{product of the distances to the poles}}$$
+  <p>and the phase is the sum of the zeros’ angles less the poles’.  Switch on “Distances” to see them.  With a pole on the right the formula still gives a number, drawn faint, but no
+  steady tone will show it: the growing motion drowns it.  A pair at $-\gamma\pm i\omega_0$ close to the axis gives a peak about $2\gamma$ wide, and $Q\approx\omega_0/2\gamma$.</p>
+  <p><b>Kick and step.</b>  Take $H$ apart into one fraction per pole, $H(s)=\sum_n r_n/(s-p_n)$.  The answer to a kick (a unit impulse) is one motion per pole,</p>
+  $$h(t)=\sum_n r_n\,e^{p_n t}$$
+  <p>The poles say <i>which</i> motions.  The zeros say only <i>how much</i> of each: $r_n$ is proportional to the distances from $p_n$ to the zeros.  The answer to a step is the running sum of $h$, and it settles at $H(0)$.  With as many zeros as poles, a part $k$ of the input goes straight through; it is the arrow at $t=0$.</p>
+  <p><b>Stable.</b>  $|e^{pt}|=e^{\sigma t}$: the size of a motion depends only on the pole’s left–right place.  The difference between two copies obeys the same equation as each copy, with no input, so it is made of the same motions.  If every $\sigma&lt;0$ all differences die; if one $\sigma&gt;0$ any difference that holds the least bit of that motion grows as $e^{\sigma t}$.  Zeros do not come into it.</p>
+  <p><b>Noise</b> is a rain of small kicks.  For white noise of unit strength the cloud’s spread is</p>
+  $$\operatorname{var}y(t)=\int_0^t h(t')^2\,dt'$$
+  <p>which levels off if $h$ dies out, grows as $t$ for a pole at zero, and runs away for a pole on the right.  The dashed lines are two standard deviations to either side; about 5 copies in 100 should be outside.</p>
+  <p><b>The marbles.</b>  With two poles the motion is $\ddot x+b\dot x+cx=0$ with $b=-(p_1+p_2)$ and $c=p_1p_2$: a marble with friction $b$ in the bowl $\tfrac12cx^2$.  One pole on the right and one on the left make $c$ negative, a hill.  A pair on the right makes $b$ negative.</p>
+  <p><b>Feedback.</b>  The input to the system is $K(\text{asked}-\text{out})$, so out/asked is $KH/(1+KH)$, and its poles are where</p>
+  $$1+K\,H(s)=0$$
+  <p>For small $K$ they are the system’s own poles; for large $K$ they go to its zeros, or away to infinity.  The tracks (a <i>root locus</i>) are worked out by following the roots as $K$ grows.  A pole on the imaginary axis at $i\omega$ means $KH(i\omega)=-1$: after one trip round the loop a tone comes back the same size and, with the minus sign of the comparison, in step.  How far $KH$ stays from $-1$ says how safe the loop is: the <i>gain margin</i> and <i>phase margin</i> in the line under the pictures, and the dotted lines in the graph.</p>
+  <p><b>A delay</b> of $\tau$ is $e^{-s\tau}$, which is not a ratio of polynomials.  The shower uses the usual stand-in with two poles and two zeros (Padé’s), $\frac{1-s\tau/2+s^2\tau^2/12}{1+s\tau/2+s^2\tau^2/12}$, good for frequencies below about $3/\tau$.  The exact delay would go unstable at $K=\pi/2\tau$, here 0.785.</p>
+  <p><b>Pulling a curve.</b>  A few poles and zeros cannot make every curve.  At each move of the pointer the page looks for the positions (and the factor $k$) that bring the curve closest to the pointer, while the rest of the curve and the poles and zeros stay as near as they can to where they were: least squares, solved by the Levenberg–Marquardt method.  In the frequency graph no pole or zero may cross the axis, as the size cannot tell its two sides apart.  In view 3 only $K$ and the zeros move, since they are the part you would build.</p>
+  <p><b>Other names.</b>  $H(s)$ is the <i>transfer function</i>, the Laplace transform of $h(t)$.  Physicists who write a tone as $e^{-i\omega t}$ find the same poles in the lower half of the complex $\omega$ plane: turn this one by a quarter turn ($\omega=is$).  In a digital filter that works in steps of $\Delta t$, $z=e^{s\Delta t}$ takes the place of $s$: the left half plane becomes the inside of the circle $|z|=1$.</p>
+  <p>Related: a <a href="../fourier/">Fourier series</a> takes a signal apart into the tones used here; the ringing of a <a href="../beams/">laser cavity</a> and of <a href="../nmr/">spins</a> are poles close to the axis.</p>
+  </section>
+  <p class="small muted">New in 2026 for BrainFlux.  Source: <a href="https://github.com/gallicchio/brainflux">github.com/gallicchio/brainflux</a>.  Code under the MIT licence, text and pictures under CC BY 4.0.</p>
+</aside>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1883,3 +1883,23 @@ what the radio coil then measures and what the computer can make of it, up to a 
 cut open.  Any coil can be switched off to see what the scan can no longer tell.  The fields are
 worked out from the wires drawn, and the pictures from the signal those fields give.  Caught while
 testing: the pulse's field was first drawn a quarter turn behind the protons instead of ahead.
+
+## Prompt 35
+
+> When you finish with the MRI demo, with its coils and magnetic fields, the next one i want you to work on is something that will give people intuition for pole and zeros when it comes to filter responses and feedback system responses. I want to drag around the poles and zeros and see how the frequency and impulse response and step response changes. I want to drag those responses around (a bit like smooth splines) and see how the pole/zero plot changes (and the other responses). I was to see intuitively why some things are stable and others are not, maybe by having a hundred or so slightly different initial conditions, each making a semi-transparent trajectory on a plot as a function of time. Or one, with different realizations of noise. Whatever is best for students to get an intuition for poles and zeros in this systems sense.
+
+### Response 35 (2026-12-24)
+
+`polezero/`, "Poles and zeros".  Everything can be dragged both ways: poles, zeros, and the
+frequency, kick and step curves by the dots on them.  Pulling a curve moves the poles and zeros as
+little as will do it, and says when these poles can go no further.  Behind the plane each place
+shows the motion a pole there makes, so left is "dies out" and right is "grows" before any
+equation.  Both of the suggested clouds are there, a hundred starts and a hundred noises, since they
+teach different things: the first that stable means forgetting, the second that near the line the
+memory is long.  A third view closes a loop round the system and lets the closed loop's poles be
+dragged along their tracks: a servo, too much gain, a broom that gain alone cannot hold and a zero
+can, and a shower whose delay makes it hunt.
+
+Found by the full suite and fixed in `lib/ui.js`, so in every demo: a page writes its state to the
+address 0.3 s after a change, and a link to another set-up followed within that time could be
+overwritten before the page had read it.
