@@ -29,6 +29,7 @@ DEMOS = {
     'oct': ('#setup=volume', 1, '__app.hold(true); __app.B.finishNow(); __app.step(0, 1)'),
     'nmr': ('#setup=echo', 1, '__app.hold(true); __app.runTo(2.55e-3)'),
     'mri': ('#setup=fill', 1, "__app.hold(true); (() => { const v = __app.views.kspace; for (const q of [32, 31, 33, 30, 34, 29, 35, 28, 36, 27, 37, 26, 38, 25, 39]) v.acq.measure(q); v.scan.n = 15; v.cue(43, v.seq.tEcho + 0.5); __app.draw(); })()"),
+    'mri3d': ('#setup=lesion', 1, "(async () => { while (!__app.loaded) await new Promise((ok) => setTimeout(ok, 50)); __app.hold(true); Object.assign(__app.state.model, { az: -0.7, el: 0.34 }); __app.at(4.6, { cut: 'corner' }); })()"),
     'beams': ('#setup=start', 3),
     'drums': ('#setup=filter', 10),
     'phasespace': ('#setup=anharmonic&t=8', 3),

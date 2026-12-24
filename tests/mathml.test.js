@@ -15,6 +15,7 @@ test('TeX to MathML: the common constructions', () => {
     ['x\\text{ if } y', '<mtext>\u00a0if\u00a0</mtext>'],  // spaces in text are kept
     ['\\text{50\\% off}', '<mtext>50% off</mtext>'],
     ['50\\%', '<mo>%</mo>'],
+    ['\\iiint m\\,dV', '<mo largeop="true">∭</mo>'],
     ['\\sin^2\\theta', '<msup><mi>sin</mi><mn>2</mn></msup><mo>&#x2061;</mo>'],   // the power on the name
     ['\\log_2 N', '<msub><mi>log</mi><mn>2</mn></msub><mo>&#x2061;</mo>'],
     ['\\left[\\frac{a}{b}\\right]_{t_r}', '<msub><mo stretchy="true">]</mo>'],   // the script on the bracket

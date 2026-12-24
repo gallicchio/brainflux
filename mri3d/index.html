@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside an MRI scanner: from coils to a 3D head · BrainFlux</title>
+<meta name="description" content="Step by step through an MRI scanner: the big magnet along one axis, the radio coil that tips the protons and listens to them, and the three gradient coils that say where each one is; what is measured, and how the measurements are combined into a 3D model of a head.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../lib/style.css">
+<link rel="stylesheet" href="mri3d.css">
+</head>
+<body>
+<header class="bar">
+  <a class="home" href="../">Brain<span>Flux</span></a>
+  <h1>Inside an MRI scanner</h1>
+  <span class="spacer"></span>
+  <button type="button" id="help-button" aria-expanded="false" aria-controls="help">Experiments &amp; help</button>
+</header>
+
+<main class="scan" id="main" data-step="1">
+  <section class="stage">
+    <nav class="rail" id="rail" aria-label="The steps"></nav>
+    <div class="pictures">
+      <div class="plot-wrap"><canvas id="scene" tabindex="0" role="img" aria-label="The scanner cut open, with a patient's head inside the coils. The coils that carry a current in this step are in colour, with small arrows running the way the current goes. Drag to turn it."></canvas></div>
+      <div class="plot-wrap"><canvas id="panel" tabindex="0" role="img" aria-label="What is measured"></canvas><div class="busy" id="busy" hidden>scanning again…</div></div>
+    </div>
+    <div class="hint" id="hint"></div>
+    <div class="plot-wrap time-wrap"><canvas id="timeline" role="img" aria-label="One repeat of the scan against time: when each coil carries a current, and when the radio coil listens. Drag along it to move the moment."></canvas></div>
+    <div class="readout small" id="readout" aria-live="off"></div>
+  </section>
+
+  <aside class="controls" id="controls">
+    <div class="panel guide">
+      <div class="label" id="step-of">Step 1 of 8</div>
+      <h2 id="step-title"></h2>
+      <div id="step-text"></div>
+      <div class="row"><button type="button" id="back">← Back</button><button type="button" class="primary" id="next">Next →</button></div>
+    </div>
+    <div class="panel">
+      <div class="row" id="play-row"></div>
+      <div id="speed-box"></div>
+      <div class="only s4 s7" id="slice-box"></div>
+      <div class="only s6" id="ystep-box"></div>
+      <div class="only s7" id="rows-box"></div>
+      <div class="only s8" id="cut-box"></div>
+    </div>
+    <div class="panel">
+      <div class="label">The coils</div>
+      <div class="stack" id="coils"></div>
+      <div id="lost"></div>
+    </div>
+  </aside>
+</main>
+
+<aside class="drawer" id="help" aria-label="Experiments and help">
+  <header><h2>Experiments and help</h2></header>
+
+  <section class="start">
+    <h3>Start here</h3>
+    <p>This is a scanner cut open, with a head in it.  It has <b>one big magnet</b> that is always on, <b>one radio coil</b> that sends a pulse and then listens, and <b>three more coils</b>, one for each direction, that say where things are.</p>
+    <p>Press <b>Next</b> to go through the eight steps.  Each one switches on one more coil and shows what is measured and what can be made of it.  At the end you have a head you can turn and cut open.</p>
+    <p>Look for two things.  The scanner only ever measures <b>one voltage</b>.  And all five coils’ fields that matter for the picture point <b>the same way</b>, along the bore: the x, y and z coils change only how strong it is from place to place.</p>
+    <p>Drag the scanner to turn it.  Drag along the timeline to stop at any moment.</p>
+  </section>
+
+  <article class="exp" data-setup="start" data-frame="720x359">
+    <h3>1 · The magnet that is always on</h3>
+    <p>Watch the small arrows grow.  Which part of the head lines up first?  (Compare the graph: fat takes a quarter of a second, the fluid in the brain several seconds.)  That difference is one source of the contrast in the pictures.</p>
+    <p>Switch the main magnet off below.  How long does the head stay magnetized?</p>
+  </article>
+
+  <article class="exp" data-setup="pulse" data-frame="720x359">
+    <h3>2 · A small push, at the right rate</h3>
+    <p>The pulse’s field is 150 000 times weaker than the main one.  How can it turn the protons over at all?  Watch the pink arrow: it goes round with the yellow one, always at right angles, so every push is the same way.</p>
+  </article>
+
+  <article class="exp" data-setup="listen" data-frame="720x359">
+    <h3>3 · One number at a time</h3>
+    <p>Follow the dot on the upper graph and the big arrow together.  Once round the bore, one swing of the voltage.  If you were given only this voltage, what could you say about the shape of the head?</p>
+  </article>
+
+  <article class="exp" data-setup="moveslice" data-frame="720x359">
+    <h3>4 · Move the slice without moving anything</h3>
+    <p>The slice is through the nose.  Drag the round handle on the graph towards the crown.  What changes in the pulse?  What changes in the z coil?</p>
+    <p>Now stop the clock with the timeline’s marker in the first band.  Look at the arrows above the head: the field points along the bore everywhere, and is only longer on one side.</p>
+  </article>
+
+  <article class="exp" data-setup="column" data-frame="720x359">
+    <h3>5 · A shadow made of notes</h3>
+    <p>Before it plays: where along x should the notes be loudest?  As the voltage is recorded, the shadow sharpens.  Early in the recording only broad shapes are there; why does telling two close notes apart take longer?</p>
+    <p>Then switch the x coil off.  What is left of the shadow?</p>
+  </article>
+
+  <article class="exp" data-setup="stripes" data-frame="720x359">
+    <h3>6 · What a row asks</h3>
+    <p>At step 5 the y coil leaves five stripes.  If the slice had five bright bands at just that spacing, what would the voltage be like?  Click rows near the middle of the table, then near its edge, and compare the stripes.</p>
+  </article>
+
+  <article class="exp" data-setup="picture" data-frame="720x359">
+    <h3>7 · Watch the picture come</h3>
+    <p>The middle rows are measured first.  After how many rows can you tell it is a head?  After how many can you see the folds of the brain?</p>
+  </article>
+
+  <article class="exp" data-setup="fewrows" data-frame="720x359">
+    <h3>8 · Stop after 16 rows</h3>
+    <p>The scan has been stopped after 8 seconds, with an eighth of its rows.  The picture is blurred only up and down.  Why not left to right?  Drag “rows” upwards and watch the ripples close up on the edges.</p>
+  </article>
+
+  <article class="exp" data-setup="nox" data-frame="720x359">
+    <h3>9 · No x coil</h3>
+    <p>The whole scan has been run with the x coil dead.  Every number in a row of the table is the same, and the slice has fallen onto one upright line.  Predict what you get with the y coil dead instead, then switch the x coil on and the y coil off.</p>
+  </article>
+
+  <article class="exp" data-setup="noz" data-frame="720x359">
+    <h3>10 · No z coil</h3>
+    <p>Without the z coil’s current during the pulse, the whole head is tipped, not one slice.  The picture is still sharp from left to right and up and down.  What is it a picture of?  Move the slice, and see what happens.</p>
+  </article>
+
+  <article class="exp" data-setup="stack" data-frame="720x359">
+    <h3>11 · Stack the pictures</h3>
+    <p>Watch the head being built from the neck up, one picture at a time.  Then choose “Side” or “Front”.  No picture was ever taken in those directions.  Where do they come from?</p>
+  </article>
+
+  <article class="exp" data-setup="lesion" data-frame="720x359">
+    <h3>12 · Find the lesion</h3>
+    <p>There is one small round spot in the white matter that should not be there, on one side only.  Drag “cut at” until it is widest, then find it again with “Side” and “Front”.  Between the three cuts you have its x, y and z.</p>
+  </article>
+
+  <article class="exp" data-setup="brain" data-frame="720x359">
+    <h3>13 · Peel the head</h3>
+    <p>Because the head is now only numbers, the computer can throw some away.  Here it starts from one point in the white matter and keeps every block joined to it that is about as bright.  The dark skull and the fluid round the brain stop it from getting out.</p>
+  </article>
+
+  <section class="theory">
+  <h3>How it works</h3>
+  <p><b>The field and the frequency.</b>  A proton in a field $B$ turns about it at the Larmor frequency
+  $$f=\bar\gamma B,\qquad \bar\gamma=42.58\ \mathrm{MHz/T},$$
+  63.87 MHz at 1.5 T.  In thermal equilibrium at body temperature the excess of protons along the field is
+  $\tanh(hf/2kT)\approx 5\times10^{-6}$, and it builds up as $1-e^{-t/T_1}$.</p>
+
+  <p><b>The coils.</b>  Every field on this page is worked out from the wires that are drawn, by the Biot–Savart law.
+  The main magnet’s six windings are placed so that the terms of its field in $z^2$ to $z^{10}$ cancel; over the head it is even to
+  about 12 parts in a million.  The z coil is a Maxwell pair: two rings $\sqrt3$ radii apart with opposite currents, which cancels the
+  term in $z^3$.  The x and y coils are Golay’s saddles, four arcs of 120° on each side.  The radio coil is a birdcage: eight rungs
+  whose currents go as $\sin(\phi-\omega t)$ make an even field across the bore that turns.</p>
+
+  <p><b>Why only $B_z$ counts.</b>  The gradient coils also make fields across the bore, but the frequency follows the length of the
+  whole field, and
+  $$|\mathbf B|=\sqrt{(B_0+b_z)^2+b_\perp^2}\approx B_0+b_z+\frac{b_\perp^2}{2B_0}.$$
+  With $b\approx0.5$ mT beside 1500 mT the last term is less than a thousandth of $b_z$.  So “the x gradient” does not mean a field along x.  It means a field
+  along z whose strength changes with x:
+  $$B_z=B_0+G_x x+G_y y+G_z z.$$</p>
+
+  <p><b>The slice.</b>  With $G_z=8$ mT/m on, a pulse with a band $\Delta f$ about $f$ tips the slab
+  $$z=\frac{f-f_0}{\bar\gamma G_z},\qquad \Delta z=\frac{\Delta f}{\bar\gamma G_z}=\frac{1.70\ \mathrm{kHz}}{0.341\ \mathrm{kHz/mm}}=5\ \mathrm{mm}.$$
+  The protons at the slab’s two faces turn at different rates during the second half of the pulse, so half as much area of opposite current follows to
+  bring them back together.</p>
+
+  <p><b>The signal.</b>  After the pulse a proton at $(x,y)$ has turned, relative to $f_0$, by $-2\pi(k_xx+k_yy)$, where
+  $$k_x(t)=\bar\gamma\int G_x\,dt,\qquad k_y=\bar\gamma\int G_y\,dt.$$
+  The coil adds them all up, so the voltage, with $f_0$ taken away, is
+  $$s(k_x,k_y)=\iint m(x,y)\,e^{-2\pi i(k_xx+k_yy)}\,dx\,dy.$$
+  That is the slice’s two-dimensional Fourier transform.  One repeat runs along $k_x$ at one $k_y$: one row of the table.  The y coil’s current sets
+  which row: step $m$ gives $k_y=m/256$ mm, $m$ stripes across the 256 mm field of view.  The picture is
+  $$m(x,y)=\iint s(k_x,k_y)\,e^{+2\pi i(k_xx+k_yy)}\,dk_x\,dk_y.$$</p>
+
+  <p><b>x and y are the same trick.</b>  Both leave stripes.  The x coil winds them while the voltage is recorded, so one repeat gives all 128 of its
+  values; the y coil winds them beforehand, so each of its values takes a repeat of its own.  That is why a scan takes minutes: here 128 repeats of
+  0.5 s, 64 s.  In each half second, while one slice recovers, the scanner measures the same row of the other 47, so all the slices are done together.  (Step 8 shows them one after another.)</p>
+
+  <p><b>Another way to the third dimension.</b>  Instead of slices one can tip the whole head and use the z coil just like the y coil, with stripes along z too:
+  $$s(k_x,k_y,k_z)=\iiint m\,e^{-2\pi i(k_xx+k_yy+k_zz)}\,dx\,dy\,dz,$$
+  one repeat for each pair $(k_y,k_z)$, and a three-dimensional inverse transform at the end.  Brain scans with 1 mm blocks are done this way.</p>
+
+  <p><b>What is left out.</b>  The currents switch at once here; real ones take a tenth of a millisecond or two, and the forces on the wires as they switch in 1.5 T are the
+  scanner’s loud knocking.  The slab has sharp faces.  The tissues do not fade during the 2.35 ms of listening, and there is no noise.  The head is made
+  up, from about 60 smooth shapes.  Its brightness is $\rho\,(1-e^{-T_R/T_1})\,e^{-T_E/T_2^*}$ with $T_R=500$ ms and $T_E=4.7$ ms.  Real magnets have thousands of turns and a second set of windings outside to cancel the
+  field in the room, and the gradient coils’ wires are spread out into “fingerprint” patterns.</p>
+
+  <p><b>More.</b>  <a href="../nmr/">Bloch sphere and NMR</a> has the pulses, the turning and the fading in depth.
+  <a href="../mri/">MRI: from spins to an image</a> takes the gradients one at a time, with contrast and the ways scans go wrong.
+  <a href="../fft2d/">The 2D FFT</a> lets you draw on the table of numbers.</p>
+  </section>
+
+  <p class="small muted">New in 2026 for BrainFlux.  Source:
+  <a href="https://github.com/gallicchio/brainflux">github.com/gallicchio/brainflux</a>, MIT licence.</p>
+</aside>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -441,3 +441,23 @@ Left for later:
   one-click s/p comparison.
 - The oil and water T₁/T₂ values in NMR are typical ones, not checked against TeachSpin's manual;
   MRI's low-field T₁ fit (O'Reilly and Webb 2022) checked for consistency only.
+
+## Status, 2026-12-24: Inside an MRI scanner
+
+`mri3d/` (beta), asked for by the professor: how a large magnet along one axis and a bunch of
+other coils make a 3D image, what each coil does, what is measured, and how the measurements are
+combined.  `mri/` explains the encoding in depth but draws no scanner and no coils, and never puts
+slices together; this one is the machine.  Eight steps, one more coil in each: magnet, pulse,
+listen, z coil (slice), x coil (columns), y coil (stripes), 128 rows to a picture, 48 pictures to a
+head.  The same repeat (6 ms) runs in every step, so the timeline fills up as coils are added, and
+any coil can be switched off to see what the scan loses.
+
+- `coils.js`: every wire that is drawn, and Biot-Savart over them: six windings (z^2 to z^10
+  cancelled, 12 ppm over the head), a Maxwell pair, Golay saddles, a birdcage.
+- `head.js`: the tissue at every point of a made-up head (face, skull, folded cortex, one lesion).
+- `scan.js`: the repeat's timing, the signal summed over the slice, k-space, coils off.
+- `render.js`: a solid by rays through the scan's own voxels, in a plain canvas; cuts; the brain by
+  region growing.  `build.js` runs in the worker `work.js` (about 2 s at the start).
+- `scene.js` the scanner, `panels.js` what is measured and the timeline, `app.js` the page.
+
+Left for later: noise; true 3D encoding (explained in the help, not shown); a spin-echo version.

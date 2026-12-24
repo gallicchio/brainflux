@@ -1,0 +1,20 @@
+{
+  "select": [".pictures"],
+  "wait": 0.5,
+  "js": "(async () => { while (!__app.loaded) await new Promise((ok) => setTimeout(ok, 50)); __app.hold(true); __app.draw() })()",
+  "setups": {
+    "start": {"js": "(async () => { while (!__app.loaded) await new Promise((ok) => setTimeout(ok, 50)); __app.hold(true); __app.step(1 / 30, 45) })()"},
+    "pulse": {"js": "(async () => { while (!__app.loaded) await new Promise((ok) => setTimeout(ok, 50)); __app.hold(true); __app.step(1 / 30, 88) })()"},
+    "listen": {"js": "(async () => { while (!__app.loaded) await new Promise((ok) => setTimeout(ok, 50)); __app.hold(true); __app.step(1 / 30, 40) })()"},
+    "moveslice": {"js": "(async () => { while (!__app.loaded) await new Promise((ok) => setTimeout(ok, 50)); __app.hold(true); __app.at(0.3) })()"},
+    "column": {"js": "(async () => { while (!__app.loaded) await new Promise((ok) => setTimeout(ok, 50)); __app.hold(true); __app.at(5.2) })()"},
+    "stripes": {"js": "(async () => { while (!__app.loaded) await new Promise((ok) => setTimeout(ok, 50)); __app.hold(true); __app.at(4.75) })()"},
+    "picture": {"js": "(async () => { while (!__app.loaded) await new Promise((ok) => setTimeout(ok, 50)); __app.hold(true); for (let i = 0; i < 4000 && __app.state.count < 40; i++) __app.step(1 / 60, 1); __app.draw() })()"},
+    "fewrows": {"js": "(async () => { while (!__app.loaded) await new Promise((ok) => setTimeout(ok, 50)); __app.hold(true); __app.draw() })()"},
+    "nox": {"js": "(async () => { while (!__app.loaded) await new Promise((ok) => setTimeout(ok, 50)); __app.hold(true); __app.draw() })()"},
+    "noz": {"js": "(async () => { while (!__app.loaded) await new Promise((ok) => setTimeout(ok, 50)); __app.hold(true); __app.draw() })()"},
+    "stack": {"js": "(async () => { while (!__app.loaded) await new Promise((ok) => setTimeout(ok, 50)); __app.hold(true); for (let i = 0; i < 4000 && __app.state.stack < 30; i++) __app.step(1 / 60, 1); __app.draw() })()"},
+    "lesion": {"js": "(async () => { while (!__app.loaded) await new Promise((ok) => setTimeout(ok, 50)); __app.hold(true); __app.draw() })()"},
+    "brain": {"js": "(async () => { while (!__app.loaded) await new Promise((ok) => setTimeout(ok, 50)); __app.hold(true); __app.draw() })()"}
+  }
+}

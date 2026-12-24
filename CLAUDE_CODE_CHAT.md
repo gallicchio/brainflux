@@ -1861,3 +1861,25 @@ nothing new: `setGroups()` does it.
 
 Kept: maxwell2d names them s and p, and says once how the FDTD convention's TE and TM map onto
 them.
+
+## Prompt 33
+
+> Keep the "beta" for now. If it isn't already, commit everything to main and push.
+
+### Response 33 (2026-11-10)
+
+It was already all there: nothing to do.
+
+## Prompt 34
+
+> Is there a demo that really cleanly illustrates how MRIs make a 3D image from a large magnet along one axis plus a bunch of other coils? Is there a nice step by step demo of what the coils are doing, what they are measuring, and how those measurements get combined into a 3D model? If that's not beautifully clear in one of the demos, make a demo where it is. At the end, merge everything into main.
+
+### Response 34 (2026-12-24)
+
+There was not.  The MRI demo takes the gradients one at a time in depth, but it draws no scanner
+and no coils, and it stops at one slice.  So there is a new one, `mri3d/`, "Inside an MRI scanner":
+a scanner cut open with a head in it, and eight steps that each switch on one more coil and show
+what the radio coil then measures and what the computer can make of it, up to a head to turn and
+cut open.  Any coil can be switched off to see what the scan can no longer tell.  The fields are
+worked out from the wires drawn, and the pictures from the signal those fields give.  Caught while
+testing: the pulse's field was first drawn a quarter turn behind the protons instead of ahead.

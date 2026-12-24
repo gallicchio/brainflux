@@ -1,0 +1,98 @@
+/* Inside an MRI scanner: the steps along the top; the scanner, the measurement and the timeline on
+   the left; the words and the controls on the right. */
+
+:root {
+  /* the coils, each with its colour everywhere on the page */
+  --m-main: #4a6076;
+  --m-main-mid: #6d859d;
+  --m-radio: #cf2f6b;
+  --m-z: #23803a;
+  --m-y: #c06a00;
+  --m-x: #6a43dd;
+  --on-coil: #ffffff;
+  --m-idle: #9aa0aa;
+  --m-shell: #e6e8ec;
+  --m-shell-edge: #a9aeb8;
+  --m-bore: #d5d9e0;
+  --m-bed: #f3f3f1;
+  --m-spin: #ffd23e;
+  --m-spin-rest: #9fd0ff;
+  --m-more: #d63a12;
+  --m-less: #1767c9;
+  --m-zone: rgba(80, 100, 140, 0.1);
+  --m-sig-re: #2f62d8;
+  --m-sig-im: #c8501a;
+  --m-fat: #a87a00;
+  --m-white: #6b6f78;
+  --m-grey2: #3d4450;
+  --m-water: #1f7fc0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --m-main: #8fa9c4;
+    --m-main-mid: #6e88a3;
+    --m-radio: #ff6f9f;
+    --m-z: #5fcf7c;
+    --m-y: #ffb04d;
+    --m-x: #a98bff;
+    --on-coil: #10131a;
+    --m-idle: #6d7380;
+    --m-shell: #262a33;
+    --m-shell-edge: #59606d;
+    --m-bore: #1b1f27;
+    --m-bed: #3a3f49;
+    --m-more: #ff7a52;
+    --m-less: #6cb0ff;
+    --m-zone: rgba(150, 170, 210, 0.12);
+    --m-sig-re: #7aa2ff;
+    --m-sig-im: #ff9a5c;
+    --m-fat: #ffcf5a;
+    --m-white: #e6e6e6;
+    --m-grey2: #a0a6b2;
+    --m-water: #6fb0ff;
+  }
+}
+
+.scan { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 12px; padding: 12px; max-width: 1500px; margin: 0 auto; align-items: start; }
+.stage { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.rail { display: flex; gap: 4px; }
+.rail button { flex: 1 1 auto; padding: 5px 6px; font-size: 13px; white-space: nowrap; }
+.rail button b { color: var(--accent); }
+.pictures { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); gap: 8px; }
+.plot-wrap { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.plot-wrap canvas { width: 100%; height: 100%; touch-action: pan-y; }
+.pictures .plot-wrap { height: clamp(420px, calc(100vh - 385px), 560px); }
+#scene { cursor: grab; }
+.time-wrap { height: 172px; }
+.busy { position: absolute; right: 10px; top: 28px; font-size: 13px; color: var(--ink-2); background: var(--panel); padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line); }
+.readout { color: var(--ink-2); font-variant-numeric: tabular-nums; min-height: 1.5em; }
+
+.controls { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.controls .panel { display: flex; flex-direction: column; gap: 6px; }
+.guide h2 { margin: 0; font-size: 18px; line-height: 1.25; min-height: 2.5em; }
+.guide p { margin: 0 0 8px; }
+.guide #step-text { min-height: 17.5em; }
+.guide .row { justify-content: space-between; }
+.guide .row button { min-height: 34px; }
+.play { min-width: 5.2em; }
+.only { display: none; }
+.scan[data-step="4"] .s4, .scan[data-step="5"] .s5, .scan[data-step="6"] .s6, .scan[data-step="7"] .s7, .scan[data-step="8"] .s8 { display: flex; flex-direction: column; gap: 6px; }
+.coil { display: grid; grid-template-columns: 12px 1fr 3.4em; gap: 8px; align-items: center; }
+.coil .dot { width: 12px; height: 12px; border-radius: 50%; }
+.coil .who { display: flex; flex-direction: column; line-height: 1.2; }
+.coil button { padding: 2px 0; min-height: 28px; }
+.coil.unused { opacity: 0.5; }
+#lost { min-height: 5.6em; color: var(--ink-2); font-size: 13px; }
+#lost.is-off { color: var(--ink); }
+#cut-box .seg button { padding: 4px 8px; font-size: 13px; }
+
+@media (max-width: 1250px) { .rail { overflow-x: auto; } .rail button { flex: 0 0 auto; } }
+@media (max-width: 900px) {
+  .scan { grid-template-columns: minmax(0, 1fr); padding: 8px; }
+  .stage, .controls { display: contents; }
+  .rail { order: 0; } .guide { order: 1; } .pictures { order: 2; grid-template-columns: minmax(0, 1fr); }
+  .hint { order: 3; } .time-wrap { order: 4; } .readout { order: 5; min-height: 3em; } .controls .panel:not(.guide) { order: 6; }
+  .guide #step-text, .guide h2 { min-height: 0; }
+  .pictures .plot-wrap { height: 380px; }
+  .pictures .plot-wrap + .plot-wrap { height: 440px; }
+}
