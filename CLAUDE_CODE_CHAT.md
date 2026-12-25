@@ -1903,3 +1903,26 @@ can, and a shower whose delay makes it hunt.
 Found by the full suite and fixed in `lib/ui.js`, so in every demo: a page writes its state to the
 address 0.3 s after a change, and a link to another set-up followed within that time could be
 overwritten before the page had read it.
+
+## Prompt 36
+
+> If there's not a good synthetic aperture radar tutorial / demo, make one now.
+
+And, while it was being planned:
+
+> The most important thing is how to incorporate the phase of multiple measurements into a final 3D plus maybe change over time plus maybe Doppler.
+
+### Response 36 (2026-12-25)
+
+There was none, so there is a new one, `sar/`, "Synthetic aperture radar".  Its nine steps are one
+idea used again and again: each echo is an arrow; guess something, turn every arrow back by what
+the guess predicts, and add; if they line up, the guess was right.  The guess is first a place,
+which makes a picture from one flight; then a height, which makes a 3D model from fourteen; then a
+rate of rising, from flights years apart; then the speed of a truck.  Doppler is there from the
+second step on, as the arrow turning while one flies past, and at the end it is why the truck is
+drawn 13 m off its road.  Heights, rates and the model are all worked out from made-up echoes of a
+valley with a hill, a tower, a wood and a pond, and the tests hold them against that valley.
+
+The aeroplane flies 60 m up with waves of 1 m, so that one turn of an arrow is a distance one can
+see; the help has the satellites' numbers.  Caught while testing: with height and rate both free,
+one point in seven of the model was wrong until only cells whose arrows line up to 80% were kept.

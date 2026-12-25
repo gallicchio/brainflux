@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synthetic aperture radar: pictures from adding arrows · BrainFlux</title>
+<meta name="description" content="Synthetic aperture radar step by step: every echo is an arrow; turn the arrows of a whole flight back by what a guess predicts, add them, and a picture appears. Then many flights give a 3D model, how the ground moves, and what Doppler does to a truck.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../lib/style.css">
+<link rel="stylesheet" href="sar.css">
+</head>
+<body>
+<header class="bar">
+  <a class="home" href="../">Brain<span>Flux</span></a>
+  <h1>Synthetic aperture radar</h1>
+  <span class="spacer"></span>
+  <button type="button" id="help-button" aria-expanded="false" aria-controls="help">Experiments &amp; help</button>
+</header>
+
+<main class="sar" id="main" data-step="1">
+  <section class="stage">
+    <nav class="rail" id="rail" aria-label="The steps"></nav>
+    <div class="pictures">
+      <div class="plot-wrap top"><canvas id="world" tabindex="0" role="img" aria-label="The aeroplane, its flight and the ground beside it, in three dimensions.  Drag to turn it."></canvas></div>
+      <div class="plot-wrap top"><canvas id="picture" tabindex="0" role="img" aria-label="The picture made from the echoes"></canvas><div class="busy" id="busy" hidden></div></div>
+      <div class="plot-wrap low"><canvas id="left" tabindex="0" role="img" aria-label="The echoes’ arrows"></canvas></div>
+      <div class="plot-wrap low"><canvas id="right" tabindex="0" role="img" aria-label="A graph that goes with the step"></canvas></div>
+    </div>
+    <div class="hint" id="hint"></div>
+    <div class="readout small" id="readout" aria-live="off"></div>
+  </section>
+
+  <aside class="controls" id="controls">
+    <div class="panel guide">
+      <div class="label" id="step-of">Step 1 of 9</div>
+      <h2 id="step-title"></h2>
+      <div id="step-text"></div>
+      <div class="row"><button type="button" id="back">← Back</button><button type="button" class="primary" id="next">Next →</button></div>
+    </div>
+    <div class="panel">
+      <div class="row" id="play-row"></div>
+      <div id="knobs"></div>
+    </div>
+  </aside>
+</main>
+
+<aside class="drawer" id="help" aria-label="Experiments and help">
+  <header><h2>Experiments and help</h2></header>
+
+  <section class="start">
+    <h3>Start here</h3>
+    <p>An aeroplane flies along a straight line and sends radio pulses to one side.  From nothing but the echoes, this page builds a <b>three-dimensional model</b> of a valley, and then shows how the valley <b>moves</b>.</p>
+    <p>Every echo leaves the radar one number for its strength and one <b>angle</b>: where in its swing the wave came back.  Together they are drawn as an <b>arrow</b>.  The whole method is one sentence: <b>guess, turn every arrow back by what the guess predicts, and add</b>.  If the guess is right, the arrows line up.</p>
+    <p>Press <b>Next</b> to go through the nine steps.  Steps 3, 6 and 8 are the same trick, for <b>where</b>, <b>how high</b> and <b>how fast it moves</b>.</p>
+    <p>Everywhere on the page, an arrow’s colour is its angle: red to the right, and round through yellow, green, blue and pink.</p>
+  </section>
+
+  <article class="exp" data-setup="ruler" data-frame="720x502">
+    <h3>1 · A ruler without numbers</h3>
+    <p>Drag the reflector slowly away from the aeroplane.  How far must it go for the arrow to turn once?  Now move it <b>along</b> the blue line on the map.  Why does the arrow stand still?</p>
+    <p>Halve the wavelength and try again.</p>
+  </article>
+
+  <article class="exp" data-setup="split" data-frame="720x502">
+    <h3>2 · Two echoes or one?</h3>
+    <p>There are two reflectors, but the graph shows one hump.  Raise the bandwidth until there are two.  How far apart are they, and what is c/2B then?</p>
+  </article>
+
+  <article class="exp" data-setup="stops" data-frame="720x502">
+    <h3>3 · Where the arrow stops</h3>
+    <p>Watch the blue reflector’s arrow.  Where is the aeroplane when it stops turning?  Do the same for the other reflector, by looking for the widest stripe in the record.</p>
+    <p>You have just found two positions from two frequencies.  What would a listener hear if the arrow’s turning were made into a tone?</p>
+  </article>
+
+  <article class="exp" data-setup="lineup" data-frame="720x502">
+    <h3>4 · Line them up</h3>
+    <p>The guess sits on a reflector.  Watch the arrows go into the chain one after another.  Then drag the guess slowly to the side, along the flight.  The chain bends into a ring.  How far off is the guess when the ring closes?</p>
+  </article>
+
+  <article class="exp" data-setup="wrong" data-frame="720x502">
+    <h3>5 · Two metres wrong</h3>
+    <p>Here the guess is only 2 m off, and 141 arrows add up to almost nothing.  In the lowest row, which arrows are still right?</p>
+  </article>
+
+  <article class="exp" data-setup="share" data-frame="720x502">
+    <h3>6 · Use fewer arrows</h3>
+    <p>Only the middle fifth of the arrows is added.  The spots are now four or five times as wide along the flight, and just as narrow across it.  Why only one way?</p>
+  </article>
+
+  <article class="exp" data-setup="bumps" data-frame="720x502">
+    <h3>7 · A bumpy flight</h3>
+    <p>The aeroplane has been thrown about by up to 40 cm, less than half a wave, and the sharp points have broken up.  Look at the lowest row of arrows.  Then press “path known”: the same echoes, but every arrow turned back by the <b>real</b> distance.</p>
+  </article>
+
+  <article class="exp" data-setup="alone" data-frame="720x502">
+    <h3>8 · Without adding</h3>
+    <p>This is what the antenna gives by itself: each echo put down straight ahead.  Its beam is some 35 m wide on the ground.  Now choose “arrows added”.  Nothing more was measured.</p>
+  </article>
+
+  <article class="exp" data-setup="tower" data-frame="720x502">
+    <h3>9 · The tower that lies down</h3>
+    <p>Drag the red mark in the side view up the wall of the tower, and watch where it goes on the map.  Then find the tower’s shadow, and explain why nothing at all is seen there.</p>
+  </article>
+
+  <article class="exp" data-setup="second" data-frame="720x502">
+    <h3>10 · Rings are heights</h3>
+    <p>The second flight rises from the first, and rings grow on the hill.  At 4 m, how many metres of height is one ring?  Drag the mark from the flat ground to the top and count.</p>
+    <p>The empty red circles in the side view fit the angle just as well.  How do you know the hill is not up there?</p>
+  </article>
+
+  <article class="exp" data-setup="toofar" data-frame="720x502">
+    <h3>11 · Too far apart</h3>
+    <p>Twice the distance between the flights gives twice as many rings, so heights should come out twice as well.  But now there are holes, first where the hill faces the radar.  Seen from too different a place, the stones in a cell no longer add up to the same arrow.</p>
+  </article>
+
+  <article class="exp" data-setup="cube" data-frame="720x502">
+    <h3>12 · A tower out of arrows</h3>
+    <p>Flight after flight is added.  Watch the graph of the sum against height: one broad hump becomes three sharp peaks.  Which is the ground, which the wall, which the roof?</p>
+    <p>Then turn the model, and click on the mast, the trees, the roof.</p>
+  </article>
+
+  <article class="exp" data-setup="few" data-frame="720x502">
+    <h3>13 · Four flights</h3>
+    <p>With four flights heights are only told apart to 7 m, and the wall smears along its line.  Now spread the same four farther apart.  What gets better, and what goes wrong as “repeats every” shrinks?</p>
+  </article>
+
+  <article class="exp" data-setup="swell" data-frame="720x502">
+    <h3>14 · The hill that breathes</h3>
+    <p>The same line, flown every three months for three years.  Read off how fast the top of the hill rises.  Drag the mark to the tower: which way do its arrows turn?</p>
+    <p>Set the hill to sink instead.  There are as many rings.  What tells the two apart?</p>
+  </article>
+
+  <article class="exp" data-setup="both" data-frame="720x502">
+    <h3>15 · Two reasons to turn</h3>
+    <p>As flights come in, the bright bands in the graph close to one spot.  With only the first few flights, a wrong height can make up for a wrong rate.  Click the hilltop, a tree and the open field.</p>
+  </article>
+
+  <article class="exp" data-setup="truck" data-frame="720x502">
+    <h3>16 · The truck beside the road</h3>
+    <p>The truck shows up 13 m from the road it is on.  In the graph, find the still thing whose arrow turns just like the truck’s.  What would you see if the truck drove towards you?</p>
+  </article>
+
+  <article class="exp" data-setup="speed" data-frame="720x502">
+    <h3>17 · Guess the speed</h3>
+    <p>Turn the arrows back for something driving at 5 m/s, and the truck is on the road and sharp.  What has happened to the tower?  How could you find the speed of a truck you know nothing about, except that trucks keep to roads?</p>
+  </article>
+
+  <section class="theory">
+  <h3>How it works</h3>
+  <p><b>One echo.</b>  A thing at the distance $R$ sends the wave back after $2R/c$.  Compared with the wave that was sent, the echo is the arrow (the complex number)
+  $$s=a\,e^{-4\pi iR/\lambda},$$
+  because the way there and back is $2R$.  It turns once for every $\lambda/2$.  The timing alone is good to $c/2B$, where $B$ is the range of frequencies in the pulse: 1 m for 150 MHz.</p>
+
+  <p><b>Flying past.</b>  The radar at $u$ sees a thing at $x$, nearest distance $R_0$, at
+  $$R(u)=\sqrt{R_0^2+(x-u)^2}\approx R_0+\frac{(x-u)^2}{2R_0}.$$
+  With $u=Vt$ its arrow turns at the rate
+  $$f_D=-\frac{2}{\lambda}\frac{dR}{dt}=\frac{2V}{\lambda}\,\frac{x-u}{R},$$
+  which is the Doppler shift.  It is zero just when $u=x$.  Sorting echoes by distance and by Doppler shift sorts them into places.</p>
+
+  <p><b>Adding.</b>  For a guess $\mathbf g$ at the distance $R_n(\mathbf g)$ from the $n$th place of the radar, take what was heard from that distance, turn it back, and add:
+  $$S(\mathbf g)=\sum_n s_n\!\left(R_n(\mathbf g)\right)e^{+4\pi iR_n(\mathbf g)/\lambda}.$$
+  At the right place every term is the same arrow.  This is called backprojection, or time-domain focusing.  Satellites use faster ways to the same sum, with Fourier transforms.</p>
+
+  <p><b>How sharp.</b>  A stretch of flight $L$ tells apart places $\lambda R/2L$ from each other.  (An ordinary antenna that long would give $\lambda R/L$.  The 2 is there because the way back changes as well.)  An antenna $D$ long keeps a thing in its beam for $L=\lambda R/D$, so
+  $$\delta x=\frac{\lambda R}{2L}=\frac D2 .$$
+  The distance has dropped out, and so has the wavelength, and a <b>smaller</b> antenna gives a sharper picture.  Pulses must come at least every $D/2$, or the arrows turn too far between them.</p>
+
+  <p><b>Height.</b>  A second flight a height $b$ above the first is farther from the ground by an amount that depends on the height $z$ of the ground.  In a cell at the distance $R$ from the first flight, the second one’s arrow, turned back as for flat ground, is ahead by
+  $$\Delta\phi=\frac{4\pi}{\lambda}\,\frac{b\,z}{R},$$
+  once round for $z=\lambda R/2b$.  (The page uses the exact distances.)  The angle is known only up to whole turns.  They are put back by going from cell to neighbouring cell the short way round, starting from the surest.</p>
+
+  <p><b>Three dimensions.</b>  With $N$ flights, each $b$ above the last, the same adding over the flights,
+  $$S(z)=\sum_n S_n\,e^{+4\pi iR_n(z)/\lambda},$$
+  tells heights apart to $\lambda R/2Nb$ and repeats after $\lambda R/2b$.  The two formulas for $\delta x$ and $\delta z$ are one: a second long antenna, standing upright.  This is SAR tomography.  From orbit it has been done, for example, with
+  <a href="https://isprs-archives.copernicus.org/articles/XLI-B3/381/2016/">25 passes of TerraSAR-X over Las Vegas</a>.</p>
+
+  <p><b>Change.</b>  Between two passes on the same line the heights cancel, and what is left is movement along the line of sight,
+  $$\Delta\phi=-\frac{4\pi}{\lambda}\,\Delta R .$$
+  In general both are there, and one guesses both: $R_n(z,v)$ is the distance to something that was at the height $z$ and has risen by $v\,t_n$.  Step 8 looks for the pair that makes the sum longest, in every cell.</p>
+
+  <p><b>Things that move.</b>  Something that gets farther at $v_r$ during the flight has an extra Doppler shift $-2v_r/\lambda$.  That is the shift of a still thing at
+  $$\Delta x=-\frac{v_r}{V}\,R$$
+  from it, and there it is drawn.  For a satellite $R/V$ is over 100 s, so a train at 20 m/s along the line of sight is drawn some 2 km from its track.</p>
+
+  <p><b>Real ones.</b>  <a href="https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-1/Facts_and_figures">Sentinel-1</a> flies 693 km up with a 12 m antenna and a wave of 5.5 cm.  $D/2$ is 6 m.  A thing 800 km away stays in its beam for nearly 4 km of flight.
+  <a href="https://science.nasa.gov/missions/nisar/powerful-new-us-indian-satellite-will-track-earths-changing-surface">NISAR</a>, launched in 2025, uses a wave of about 25 cm, passes over nearly all land twice in 12 days, and is after movements of about a centimetre.</p>
+
+  <p><b>What is made up, and what is left out.</b>  The aeroplane is 60 m up, flies at 30 m/s and uses a wave of 1 m, so that whole turns are metres and can be seen; real radars use shorter waves from much farther off.  The valley is 12 000 points that echo, each the same from every side, hidden where the hill or the tower is in the way.  The ground at one cell does not change between flights except by moving; real fields and forests do, and their arrows become random after days or months.  The air is empty: in real pictures damp air delays the wave and looks like centimetres of movement.  All echoes, sums, heights and rates on the page are worked out from the made-up echoes; only the outlines, and what is marked as “really there”, are taken from the known valley.</p>
+
+  <p><b>More.</b>  <a href="../arrays/">Antenna arrays</a>: adding arrows from many antennas at once.  <a href="../radiointerferometer/">Radio interferometer</a>: two antennas and the turning sky.
+  <a href="../tomography/">Tomography</a>: a solid from its shadows.  <a href="../holography/">Holography</a>: keeping the angle of light on film.
+  <a href="../mri3d/">Inside an MRI scanner</a>: another picture in three dimensions made of angles.</p>
+  </section>
+
+  <p class="small muted">New in 2026 for BrainFlux.  Source:
+  <a href="https://github.com/gallicchio/brainflux">github.com/gallicchio/brainflux</a>, MIT licence.</p>
+</aside>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "select": [".pictures"],
+  "wait": 0.4,
+  "js": "(async () => { __app.hold(true); __app.draw(); while (!__app.idle) await new Promise((ok) => setTimeout(ok, 50)); __app.draw() })()",
+  "setups": {
+    "ruler": {"js": "__app.hold(true); __app.at({clock: 118}); 0"},
+    "stops": {"js": "__app.hold(true); __app.at({u: 22}); 0"},
+    "lineup": {"js": "__app.hold(true); __app.at({u: 8}); 0"},
+    "second": {"js": "(async () => { __app.hold(true); while (!__app.idle) await new Promise((ok) => setTimeout(ok, 50)); __app.at({b: 4, u: 20}) })()"},
+    "cube": {"js": "(async () => { __app.hold(true); __app.at({n: 14, u: 20}); while (!__app.idle) await new Promise((ok) => setTimeout(ok, 50)); __app.draw() })()"},
+    "swell": {"js": "(async () => { __app.hold(true); __app.at({k: 12, u: 20}); while (!__app.idle) await new Promise((ok) => setTimeout(ok, 50)); __app.draw() })()"},
+    "both": {"js": "(async () => { __app.hold(true); __app.at({m: 16, u: 20}); while (!__app.idle) await new Promise((ok) => setTimeout(ok, 50)); __app.draw() })()"},
+    "truck": {"js": "__app.hold(true); __app.at({u: 75}); 0"}
+  }
+}

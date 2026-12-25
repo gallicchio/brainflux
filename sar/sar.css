@@ -1,0 +1,56 @@
+/* Synthetic aperture radar: the steps along the top; the world and the picture made of it, and under them the arrows and
+   a graph; the words and the controls on the right. */
+
+:root {
+  --r-beam: #d79a1c; --r-wave: #c8501a;
+  --r-one: #1f6fd0; --r-two: #c0572a; --r-three: #23803a; --r-truck: #c2185b;
+  --r-first: #1f6fd0; --r-second: #c2185b; --r-sum: #55565c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --r-beam: #f0b840; --r-wave: #ff9a5c;
+    --r-one: #6cb0ff; --r-two: #ff9a5c; --r-three: #5fcf7c; --r-truck: #ff6f9f;
+    --r-first: #6cb0ff; --r-second: #ff6f9f; --r-sum: #d0d1d8;
+  }
+}
+
+.sar { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 12px; padding: 12px; max-width: 1560px; margin: 0 auto; align-items: start; }
+.stage { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.rail { display: flex; gap: 4px; }
+.rail button { flex: 1 1 auto; padding: 5px 6px; font-size: 13px; white-space: nowrap; }
+.rail button b { color: var(--accent); }
+.pictures { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.plot-wrap { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.plot-wrap canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+.top { height: clamp(300px, calc((100vh - 172px) * 0.57), 520px); }
+.low { height: clamp(210px, calc((100vh - 172px) * 0.41), 360px); }
+#world { cursor: grab; }
+.busy { position: absolute; right: 10px; top: 26px; font-size: 13px; color: var(--ink-2); background: var(--panel); padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.hint { color: var(--ink-2); font-size: 13px; min-height: 1.4em; }
+.readout { color: var(--ink-2); font-variant-numeric: tabular-nums; min-height: 1.5em; }
+.readout > * { margin-right: 1.1em; }
+
+.controls { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.controls .panel { display: flex; flex-direction: column; gap: 7px; }
+.guide h2 { margin: 0; font-size: 18px; line-height: 1.25; min-height: 2.5em; }
+.guide p { margin: 0 0 8px; }
+.guide #step-text { min-height: 23em; }
+.guide .row { justify-content: space-between; }
+.guide .row button { min-height: 34px; }
+.play { min-width: 8.5em; }
+#knobs { display: flex; flex-direction: column; gap: 7px; }
+#knobs .slider { grid-template-columns: 9.6em 1fr 4.4em; }
+#knobs .slider label { white-space: normal; line-height: 1.15; font-size: 13px; }
+.pick { display: grid; grid-template-columns: 5.4em 1fr; gap: 6px; align-items: center; }
+.pick .what { color: var(--ink-2); font-size: 13px; }
+.pick .seg button { padding: 4px 8px; font-size: 13px; }
+
+@media (max-width: 1250px) { .rail { overflow-x: auto; } .rail button { flex: 0 0 auto; } }
+@media (min-width: 901px) and (max-width: 1250px) { .rail { gap: 3px; } .rail button { flex: 1 0 auto; padding: 5px 4px; font-size: 12px; } }
+@media (max-width: 900px) {
+  .sar { grid-template-columns: minmax(0, 1fr); padding: 8px; }
+  .stage, .controls { display: contents; }
+  .rail { order: 0; } .guide { order: 1; } .pictures { order: 2; grid-template-columns: minmax(0, 1fr); } .hint { order: 3; } .readout { order: 4; min-height: 4.4em; } .controls .panel:not(.guide) { order: 5; }
+  .guide #step-text, .guide h2 { min-height: 0; }
+  .top { height: 320px; } .low { height: 240px; }
+}

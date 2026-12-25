@@ -32,6 +32,7 @@ beta are new and still being checked.
 - [Bloch sphere and NMR](https://gallicchio.github.io/brainflux/nmr/) (beta)
 - [Inside an MRI scanner: from coils to a 3D head](https://gallicchio.github.io/brainflux/mri3d/) (beta)
 - [MRI: from spins to an image](https://gallicchio.github.io/brainflux/mri/) (beta)
+- [Synthetic aperture radar: from phases to a 3D map](https://gallicchio.github.io/brainflux/sar/) (beta)
 - [Poles and zeros: filters, stability, feedback](https://gallicchio.github.io/brainflux/polezero/) (beta)
 - [Quantum optics: squeezed light and LIGO](https://gallicchio.github.io/brainflux/quantumoptics/) (beta)
 - [The principle of least action](https://gallicchio.github.io/brainflux/action/) (beta)

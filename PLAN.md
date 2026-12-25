@@ -491,3 +491,32 @@ crossing it at every rounding error.
 
 Left for later: sampled systems and the z-plane; delays exactly (the shower uses a second-order
 Padé stand-in: K = 0.791 where the exact answer is π/4); PID as such; real circuits beside the plane.
+
+## Status, 2026-12-25: Synthetic aperture radar
+
+`sar/` (beta), asked for by the professor: above all how the phases of many measurements are put
+together into a 3D model, then change over time, then Doppler.  One idea carries all nine steps:
+*guess, turn each arrow back by what the guess predicts, add; if they line up the guess was right.*
+The guess is a place (step 3), a height (6), a rate of rising (8), a speed (9).
+
+1. One echo: a distance (to about c/2B) and an arrow (once round for half a wave).
+2. Fly past: the arrow turns, at the Doppler rate 2V(x − u)/λR.
+3. Guess a place and add: the chain of arrows; sharp to D/2 at any distance.
+4. A valley from one flight: towers lie down towards the radar, shadows; no heights in it.
+5. A second flight a little higher: the angle between two pictures is a height (stripes).
+6. Fourteen heights: the same sum again, upwards; ground, wall and roof apart; the model of points.
+7. The same flight later: stripes for half a wave of movement, whatever the height.
+8. Height and rate from one set of flights.
+9. A truck that moves during the flight: drawn off its road; guess its speed.
+
+- `radar.js` echoes and focusing (the exact sum over pulses, not an FFT shortcut), `land.js` the
+  valley, `stack.js` pictures compared and stacked, `jobs.js` in the worker `work.js` (or on the
+  page), `view3d.js` the world and the model, `panels.js` the graphs, `app.js` the page.
+- The scale is a small aircraft's (60 m up, 100 m away, waves of 1 m or so) so that one turn of an
+  arrow is a distance one can see.  The help gives the satellites' numbers.
+- `Focus` adds or takes away single pulses, and widens or narrows the share of the beam used by the
+  difference alone, so both sliders keep up on a slow laptop.
+
+Left for later: trees that change between flights (a loss of likeness, explained only), noise as a
+slider, the air's own delay, the two-antennas-at-once way of measuring speeds, polarisation, and
+the FFT methods real processors use.
